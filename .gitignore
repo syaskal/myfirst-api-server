@@ -1,0 +1,12 @@
+# Build
+target/
+build/
+.gradle/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
