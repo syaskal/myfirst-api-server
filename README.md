@@ -1,7 +1,7 @@
 # 주문 관리 REST API · Jenkins CI/CD · Kubernetes 배포
 
-Spring Boot로 만든 주문 관리 REST API를 **Jenkins 파이프라인으로 빌드해 사내 이미지 레지스트리(Harbor)에 올리고, Kustomize로 Kubernetes에 배포**하는 과정까지 한 저장소에서 다룬 프로젝트입니다.
-SKALA 과정의 백엔드 실습 코드를 바탕으로, 이미지 빌드·배포 설정과 CI/CD 파이프라인을 제 환경에 맞게 구성했습니다.
+Spring Boot로 만든 주문 관리 REST API를 **Jenkins 파이프라인으로 빌드해 이미지 레지스트리(Harbor)에 올리고, Kustomize로 Kubernetes에 배포**하는 과정까지 한 저장소에서 다룬 프로젝트입니다.
+교육 과정의 백엔드 실습 코드를 바탕으로, 이미지 빌드·배포 설정과 CI/CD 파이프라인을 제 환경에 맞게 구성했습니다.
 
 <br>
 
@@ -60,7 +60,7 @@ kustomize/
 | 항목 | dev | prod |
 |---|---|---|
 | replicas | 1 | 3 |
-| DB | H2 (in-memory) | MariaDB (`jdbc:mariadb://mariadb:3306/skala`) |
+| DB | H2 (in-memory) | MariaDB (클러스터 안의 `mariadb` 서비스) |
 | 설정 주입 | ConfigMap → `/app/config` 마운트 | ConfigMap → `/app/config` 마운트 |
 
 운영을 고려해 넣은 설정은 다음과 같습니다.
@@ -133,7 +133,7 @@ mvn clean package -DskipTests
 ## 프로젝트 구조
 
 ```
-src/main/java/com/sk/skala/myapp
+src/main/java/.../myapp
 ├── controller/   # REST API (User, Product, Order, Payment, Delivery, Async)
 ├── service/      # 비즈니스 로직, 트랜잭션 경계
 ├── repository/   # Spring Data JPA
